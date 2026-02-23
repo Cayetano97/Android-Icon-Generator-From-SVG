@@ -8,14 +8,14 @@ The application is built on a modern, typed ecosystem ensuring speed and reliabi
 
 | Component         | Version    | Role                                      |
 | :---------------- | :--------- | :---------------------------------------- |
-| **Vite**          | `^5.4.19`  | Build tool and development server         |
+| **Vite**          | `^7.3.1`   | Build tool and development server         |
 | **React**         | `^18.3.1`  | View layer for reactive UI                |
-| **TypeScript**    | `^5.8.3`   | Type safety and technical scalability     |
-| **Tailwind CSS**  | `^3.4.17`  | Utility-first styling engine              |
+| **TypeScript**    | `^5.9.3`   | Type safety and technical scalability     |
+| **Tailwind CSS**  | `^3.4.19`  | Utility-first styling engine              |
 | **Framer Motion** | `^12.34.3` | Animation framework for state transitions |
 | **Lucide React**  | `^0.462.0` | Vector icon library                       |
 | **JSZip**         | `^3.10.1`  | Client-side archive generation            |
-| **FileSaver**     | `^2.0.5`   | Browser-based file persistence            |
+| **file-saver**    | `^2.0.5`   | Browser-based file persistence            |
 
 ## Engineering Features
 
