@@ -5,6 +5,8 @@ import SvgDropzone from "@/components/SvgDropzone";
 import IconGrid from "@/components/IconGrid";
 import { useLocale } from "@/hooks/use-locale";
 
+import { Locale } from "@/lib/i18n";
+
 const Index = () => {
   const [svg, setSvg] = useState<{ dataUrl: string; name: string } | null>(
     null,
@@ -23,7 +25,7 @@ const Index = () => {
             <Globe className="h-3.5 w-3.5 text-muted-foreground" />
             <select
               value={locale}
-              onChange={(e) => setLocale(e.target.value as any)}
+              onChange={(e) => setLocale(e.target.value as Locale)}
               className="rounded-md border border-border bg-background px-2 py-1 text-xs font-medium text-muted-foreground transition-colors hover:border-primary/40 hover:text-foreground"
             >
               {availableLocales.map((l) => (
