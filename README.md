@@ -8,8 +8,9 @@ The application is built on a modern, typed ecosystem ensuring speed and reliabi
 
 | Component         | Version    | Role                                      |
 | :---------------- | :--------- | :---------------------------------------- |
-| **Vite**          | `^8.0.10`  | Build tool and development server         |
+| **Vite**          | `^7.3.2`   | Build tool and development server         |
 | **React**         | `^18.3.1`  | View layer for reactive UI                |
+| **React DOM**     | `^18.3.1`  | DOM rendering for React components        |
 | **TypeScript**    | `^5.9.3`   | Type safety and technical scalability     |
 | **Tailwind CSS**  | `^3.4.19`  | Utility-first styling engine              |
 | **Framer Motion** | `^12.38.0` | Animation framework for state transitions |
@@ -17,6 +18,8 @@ The application is built on a modern, typed ecosystem ensuring speed and reliabi
 | **JSZip**         | `^3.10.1`  | Client-side archive generation            |
 | **file-saver**    | `^2.0.5`   | Browser-based file persistence            |
 | **clsx**          | `^2.1.1`   | CSS class name utility                    |
+| **tailwind-merge**| `^3.5.0`   | Tailwind CSS class merging                |
+| **tailwindcss-animate** | `^1.0.7` | Tailwind CSS animation plugin          |
 
 ## Engineering Features
 
