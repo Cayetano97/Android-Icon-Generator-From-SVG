@@ -103,7 +103,7 @@ export default function IconGrid({ svgDataUrl, fileName }: IconGridProps) {
       <div className="flex justify-end">
         <button
           onClick={downloadAll}
-          className="flex items-center gap-2 rounded-lg bg-primary px-5 py-2.5 font-heading text-sm font-semibold text-primary-foreground transition-all hover:opacity-90 glow"
+          className="flex items-center gap-2 rounded-lg bg-primary px-5 py-2.5 font-heading text-sm font-semibold text-primary-foreground active:scale-[0.96] transition-[scale,background-color] duration-150 ease-out hover:opacity-90 glow"
         >
           <Package className="h-4 w-4" />
           {t("download.all")}
@@ -150,9 +150,9 @@ function Section({
             initial={{ opacity: 0, y: 12 }}
             animate={{ opacity: 1, y: 0 }}
             transition={{ delay: idx * 0.06 }}
-            className="group flex items-center gap-4 rounded-lg border border-border bg-card p-4 transition-colors hover:border-primary/40"
+            className="group flex items-center gap-4 rounded-2xl p-4 shadow-border shadow-border-hover bg-card"
           >
-            <div className="flex h-16 w-16 shrink-0 items-center justify-center rounded-md bg-secondary">
+            <div className="flex h-16 w-16 shrink-0 items-center justify-center rounded-lg bg-secondary">
               <img
                 src={icon.dataUrl}
                 alt={icon.meta.name}
@@ -167,12 +167,14 @@ function Section({
                 {icon.meta.folder}
               </p>
               <p className="text-xs text-muted-foreground">
-                {icon.meta.size}×{icon.meta.size}px · {icon.meta.description}
+                <span className="tabular-nums">{icon.meta.size}</span>×
+                <span className="tabular-nums">{icon.meta.size}</span>px ·{" "}
+                {icon.meta.description}
               </p>
             </div>
             <button
               onClick={() => onDownload(icon)}
-              className="shrink-0 rounded-md p-2 text-muted-foreground transition-colors hover:bg-secondary hover:text-primary"
+              className="relative shrink-0 rounded-md p-2 text-muted-foreground hover:bg-secondary hover:text-primary after:absolute after:-inset-1 active:scale-[0.96] transition-[scale,background-color] duration-150 ease-out"
               title={downloadLabel}
             >
               <Download className="h-4 w-4" />

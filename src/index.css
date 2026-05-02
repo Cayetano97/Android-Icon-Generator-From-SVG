@@ -5,83 +5,117 @@
 @tailwind utilities;
 
 @layer base {
-  :root {
-    --background: 220 16% 8%;
-    --foreground: 0 0% 92%;
+    :root {
+        --background: 220 16% 8%;
+        --foreground: 0 0% 92%;
 
-    --card: 220 14% 11%;
-    --card-foreground: 0 0% 92%;
+        --card: 220 14% 11%;
+        --card-foreground: 0 0% 92%;
 
-    --popover: 220 14% 11%;
-    --popover-foreground: 0 0% 92%;
+        --popover: 220 14% 11%;
+        --popover-foreground: 0 0% 92%;
 
-    --primary: 120 100% 55%;
-    --primary-foreground: 220 16% 8%;
+        --primary: 120 100% 55%;
+        --primary-foreground: 220 16% 8%;
 
-    --secondary: 220 14% 16%;
-    --secondary-foreground: 0 0% 80%;
+        --secondary: 220 14% 16%;
+        --secondary-foreground: 0 0% 80%;
 
-    --muted: 220 12% 14%;
-    --muted-foreground: 220 8% 50%;
+        --muted: 220 12% 14%;
+        --muted-foreground: 220 8% 50%;
 
-    --accent: 120 100% 55%;
-    --accent-foreground: 220 16% 8%;
+        --accent: 120 100% 55%;
+        --accent-foreground: 220 16% 8%;
 
-    --destructive: 0 72% 51%;
-    --destructive-foreground: 0 0% 98%;
+        --destructive: 0 72% 51%;
+        --destructive-foreground: 0 0% 98%;
 
-    --border: 220 12% 18%;
-    --input: 220 12% 18%;
-    --ring: 120 100% 55%;
+        --border: 220 12% 18%;
+        --input: 220 12% 18%;
+        --ring: 120 100% 55%;
 
-    --radius: 0.75rem;
+        --radius: 0.75rem;
 
-    --sidebar-background: 220 14% 11%;
-    --sidebar-foreground: 0 0% 92%;
-    --sidebar-primary: 120 100% 55%;
-    --sidebar-primary-foreground: 220 16% 8%;
-    --sidebar-accent: 220 14% 16%;
-    --sidebar-accent-foreground: 0 0% 92%;
-    --sidebar-border: 220 12% 18%;
-    --sidebar-ring: 120 100% 55%;
+        --sidebar-background: 220 14% 11%;
+        --sidebar-foreground: 0 0% 92%;
+        --sidebar-primary: 120 100% 55%;
+        --sidebar-primary-foreground: 220 16% 8%;
+        --sidebar-accent: 220 14% 16%;
+        --sidebar-accent-foreground: 0 0% 92%;
+        --sidebar-border: 220 12% 18%;
+        --sidebar-ring: 120 100% 55%;
 
-    --font-heading: "JetBrains Mono", monospace;
-    --font-body: "Inter", sans-serif;
+        --font-heading: "JetBrains Mono", monospace;
+        --font-body: "Inter", sans-serif;
 
-    --glow-primary: 0 0 20px hsl(120 100% 55% / 0.3);
-    --glow-primary-strong:
-      0 0 40px hsl(120 100% 55% / 0.15), 0 0 80px hsl(120 100% 55% / 0.05);
-  }
+        --glow-primary: 0 0 20px hsl(120 100% 55% / 0.3);
+        --glow-primary-strong:
+            0 0 40px hsl(120 100% 55% / 0.15), 0 0 80px hsl(120 100% 55% / 0.05);
+
+        --shadow-border:
+            0px 0px 0px 1px rgba(255, 255, 255, 0.08),
+            0px 1px 2px -1px rgba(255, 255, 255, 0.05),
+            0px 2px 4px 0px rgba(255, 255, 255, 0.03);
+        --shadow-border-hover:
+            0px 0px 0px 1px rgba(255, 255, 255, 0.13),
+            0px 1px 2px -1px rgba(255, 255, 255, 0.08),
+            0px 2px 4px 0px rgba(255, 255, 255, 0.06);
+    }
 }
 
 @layer base {
-  * {
-    @apply border-border;
-  }
+    html {
+        -webkit-font-smoothing: antialiased;
+        -moz-osx-font-smoothing: grayscale;
+    }
 
-  body {
-    @apply bg-background text-foreground;
-    font-family: var(--font-body);
-  }
+    * {
+        @apply border-border;
+    }
 
-  h1,
-  h2,
-  h3,
-  h4,
-  h5,
-  h6 {
-    font-family: var(--font-heading);
-  }
+    body {
+        @apply bg-background text-foreground;
+        font-family: var(--font-body);
+    }
+
+    h1,
+    h2,
+    h3,
+    h4,
+    h5,
+    h6 {
+        font-family: var(--font-heading);
+        text-wrap: balance;
+    }
+
+    p {
+        text-wrap: pretty;
+    }
 }
 
 @layer utilities {
-  .glow {
-    box-shadow: var(--glow-primary);
-  }
-  .glow-strong {
-    box-shadow: var(--glow-primary-strong);
-  }
-  .text-glow {
-    text-shadow: 0 0 10px hsl(120 100% 55% / 0.5);
-  }
+    .glow {
+        box-shadow: var(--glow-primary);
+    }
+    .glow-strong {
+        box-shadow: var(--glow-primary-strong);
+    }
+    .text-glow {
+        text-shadow: 0 0 10px hsl(120 100% 55% / 0.5);
+    }
+
+    .shadow-border {
+        box-shadow: var(--shadow-border);
+        transition-property: box-shadow;
+        transition-duration: 150ms;
+        transition-timing-function: ease-out;
+    }
+    .shadow-border-hover:hover {
+        box-shadow: var(--shadow-border-hover);
+    }
+
+    img {
+        outline: 1px solid rgba(255, 255, 255, 0.1);
+        outline-offset: -1px;
+    }
 }
