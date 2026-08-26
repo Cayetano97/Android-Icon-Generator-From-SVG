@@ -1,5 +1,4 @@
 import { useState } from "react";
-import { motion, AnimatePresence } from "framer-motion";
 import { Smartphone, Globe, RefreshCcw } from "lucide-react";
 import SvgDropzone from "@/components/SvgDropzone";
 import IconGrid from "@/components/IconGrid";
@@ -39,44 +38,18 @@ const Index = () => {
       </header>
 
       <main className="mx-auto max-w-5xl px-4 py-10">
-        <motion.div
-          initial={{ opacity: 0, y: 12 }}
-          animate={{ opacity: 1, y: 0 }}
-          className="mb-8 text-center"
-        >
+        <div className="mb-8 text-center">
           <p className="text-muted-foreground">{t("app.subtitle")}</p>
-        </motion.div>
+        </div>
 
-        <AnimatePresence mode="wait" initial={false}>
-          {!svg ? (
-            <motion.div
-              key="dropzone"
-              initial={{ opacity: 0, y: 10 }}
-              animate={{ opacity: 1, y: 0 }}
-              exit={{
-                opacity: 0,
-                y: -10,
-                transition: { duration: 0.15, ease: "easeIn" },
-              }}
-              transition={{ duration: 0.2 }}
-            >
+        {!svg ? (
+            <div>
               <SvgDropzone
                 onFileLoad={(dataUrl, name) => setSvg({ dataUrl, name })}
               />
-            </motion.div>
+            </div>
           ) : (
-            <motion.div
-              key="results"
-              initial={{ opacity: 0, y: 10 }}
-              animate={{ opacity: 1, y: 0 }}
-              exit={{
-                opacity: 0,
-                y: -10,
-                transition: { duration: 0.15, ease: "easeIn" },
-              }}
-              transition={{ duration: 0.2 }}
-              className="mt-6"
-            >
+            <div className="mt-6">
               <div className="flex items-center gap-3 rounded-2xl p-4 shadow-border shadow-border-hover backdrop-blur-sm">
                 <div className="flex h-12 w-12 items-center justify-center rounded-lg bg-muted/50">
                   <img
@@ -93,20 +66,17 @@ const Index = () => {
                     {t("source.label")}
                   </p>
                 </div>
-                <motion.button
-                  whileHover={{ scale: 1.05 }}
-                  whileTap={{ scale: 0.96 }}
+                <button
                   onClick={() => setSvg(null)}
-                  className="ml-auto flex items-center gap-2 rounded-full bg-secondary px-3 py-1.5 font-heading text-xs font-medium text-secondary-foreground transition-colors hover:bg-secondary/80"
+                  className="ml-auto flex items-center gap-2 rounded-full bg-secondary px-3 py-1.5 font-heading text-xs font-medium text-secondary-foreground transition-all duration-150 hover:bg-secondary/80 hover:scale-105 active:scale-95"
                 >
                   <RefreshCcw className="h-3 w-3" />
                   {t("source.change")}
-                </motion.button>
+                </button>
               </div>
               <IconGrid svgDataUrl={svg.dataUrl} fileName={svg.name} />
-            </motion.div>
+            </div>
           )}
-        </AnimatePresence>
       </main>
     </div>
   );

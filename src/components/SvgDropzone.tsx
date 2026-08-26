@@ -1,5 +1,4 @@
 import { useCallback, useState } from "react";
-import { motion } from "framer-motion";
 import { Upload } from "lucide-react";
 import { useLocale } from "@/hooks/use-locale";
 
@@ -22,10 +21,7 @@ export default function SvgDropzone({ onFileLoad }: SvgDropzoneProps) {
   );
 
   return (
-    <motion.label
-      whileHover={{ scale: 1.01 }}
-      whileTap={{ scale: 0.96 }}
-      transition={{ duration: 0.2 }}
+    <label
       onDragOver={(e) => {
         e.preventDefault();
         setDragging(true);
@@ -37,7 +33,7 @@ export default function SvgDropzone({ onFileLoad }: SvgDropzoneProps) {
         const file = e.dataTransfer.files[0];
         if (file) handleFile(file);
       }}
-      className={`flex cursor-pointer flex-col items-center justify-center gap-4 rounded-lg border-2 border-dashed p-12 transition-[border-color,background-color] ${
+      className={`flex cursor-pointer flex-col items-center justify-center gap-4 rounded-lg border-2 border-dashed p-12 transition-[border-color,background-color,transform] duration-150 hover:scale-[1.01] active:scale-[0.96] ${
         dragging
           ? "border-primary bg-primary/5 glow"
           : "border-border hover:border-primary/50"
@@ -61,6 +57,6 @@ export default function SvgDropzone({ onFileLoad }: SvgDropzoneProps) {
           if (file) handleFile(file);
         }}
       />
-    </motion.label>
+    </label>
   );
 }

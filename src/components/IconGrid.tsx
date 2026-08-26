@@ -1,5 +1,4 @@
 import { useEffect, useState } from "react";
-import { motion } from "framer-motion";
 import { Download, Package } from "lucide-react";
 import JSZip from "jszip";
 import { saveAs } from "file-saver";
@@ -93,10 +92,7 @@ export default function IconGrid({ svgDataUrl, fileName }: IconGridProps) {
   }
 
   return (
-    <motion.div
-      initial={{ opacity: 0 }}
-      animate={{ opacity: 1 }}
-      transition={{ duration: 0.4 }}
+    <div
       className="space-y-8"
     >
       {/* Download all */}
@@ -125,7 +121,7 @@ export default function IconGrid({ svgDataUrl, fileName }: IconGridProps) {
         onDownload={(i) => downloadSingle(i, "adaptive")}
         downloadLabel={t("download.single")}
       />
-    </motion.div>
+    </div>
   );
 }
 
@@ -144,12 +140,9 @@ function Section({
     <div>
       <h2 className="mb-4 font-heading text-lg text-foreground">{title}</h2>
       <div className="grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-3">
-        {icons.map((icon, idx) => (
-          <motion.div
+        {icons.map((icon) => (
+          <div
             key={icon.meta.folder}
-            initial={{ opacity: 0, y: 12 }}
-            animate={{ opacity: 1, y: 0 }}
-            transition={{ delay: idx * 0.06 }}
             className="group flex items-center gap-4 rounded-2xl p-4 shadow-border shadow-border-hover bg-card"
           >
             <div className="flex h-16 w-16 shrink-0 items-center justify-center rounded-lg bg-secondary">
@@ -179,7 +172,7 @@ function Section({
             >
               <Download className="h-4 w-4" />
             </button>
-          </motion.div>
+          </div>
         ))}
       </div>
     </div>
